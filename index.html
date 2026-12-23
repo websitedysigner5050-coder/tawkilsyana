@@ -4,19 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>syana masr — صيانة الأجهزة المنزلية في نفس اليوم</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      /* لوحة ألوان كلاسيكية رسمية للشركات */
-      --ink: #1b222c;
-      --muted: #56606d;<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>syana masr — صيانة الأجهزة المنزلية في نفس اليوم</title>
 
   <!-- Google tag (gtag.js) - استبدل AW-XXXXXXXXXX بمعرّف حسابك -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
@@ -45,15 +32,16 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       margin: 0;
       font-family: "Cairo", system-ui, -apple-system, sans-serif;
       color: var(--ink);
-      background: var(--paper);
+      background-color: var(--paper);
       line-height: 1.7;
       padding-bottom: 82px;
+      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -67,10 +55,11 @@
     /* شريط علوي كلاسيكي */
     header {
       border-bottom: 1px solid var(--line);
-      background: var(--paper);
+      background-color: var(--paper);
       position: sticky;
       top: 0;
       z-index: 40;
+      opacity: 1;
     }
 
     .topbar {
@@ -107,8 +96,8 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      background: var(--navy);
-      color: #fcfbf8;
+      background-color: var(--navy);
+      color: var(--paper);
       font-weight: 800;
       border-radius: 3px;
       border: 1px solid var(--navy-deep);
@@ -118,7 +107,7 @@
       text-align: center;
     }
 
-    .call-btn:hover { background: var(--navy-deep); }
+    .call-btn:hover { background-color: var(--navy-deep); }
     .call-btn:active { transform: translateY(1px); }
 
     .call-btn--sm {
@@ -163,7 +152,7 @@
       color: var(--ok);
       margin-bottom: 12px;
       padding: 4px 10px;
-      background: var(--paper);
+      background-color: var(--paper);
       border: 1px solid var(--line);
     }
 
@@ -171,7 +160,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--ok);
+      background-color: var(--ok);
     }
 
     h1 {
@@ -202,7 +191,7 @@
     }
 
     .desk-card {
-      background: var(--paper);
+      background-color: var(--paper);
       border: 1px solid var(--line);
       border-top: 3px solid var(--brass);
       padding: 22px;
@@ -266,7 +255,7 @@
       padding: 22px;
       border-left: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      background: var(--surface);
+      background-color: var(--surface);
     }
 
     .fact h3 {
@@ -290,7 +279,7 @@
     }
 
     .appliance-tag {
-      background: var(--surface);
+      background-color: var(--surface);
       color: var(--navy);
       padding: 6px 14px;
       font-size: 0.9rem;
@@ -312,14 +301,14 @@
       justify-content: center;
       text-align: center;
       padding: 16px 12px;
-      background: var(--paper);
+      background-color: var(--paper);
       border: 1px solid var(--line);
       border-top: 3px solid var(--navy);
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .brand-tile:hover {
-      background: var(--surface);
+      background-color: var(--surface);
       border-color: var(--brass);
       border-top-color: var(--brass);
     }
@@ -350,7 +339,7 @@
 
     /* الحسم النهائي */
     .closing {
-      background: var(--surface);
+      background-color: var(--surface);
       padding: 32px 26px;
       border: 1px solid var(--line);
       border-right: 4px solid var(--navy);
@@ -369,7 +358,7 @@
       padding: 28px 0 38px;
       font-size: 0.86rem;
       color: var(--muted);
-      background: var(--surface-alt);
+      background-color: var(--surface-alt);
       border-top: 1px solid var(--line);
     }
 
@@ -389,12 +378,12 @@
     /* شريط اتصال ثابت للموبايل */
     .sticky-call { display: none; }
 
-    /* النافذة المنبثقة للاتصال الفوري */
+    /* النافذة المنبثقة للاتصال الفوري (صلبة 100% بدون شفافية أو تداخل) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 29, 44, 0.74);
-      z-index: 100;
+      background-color: rgba(15, 29, 44, 0.85);
+      z-index: 9999;
       display: none;
       align-items: center;
       justify-content: center;
@@ -407,12 +396,17 @@
       position: relative;
       width: 100%;
       max-width: 440px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--brass);
+      background-color: #fcfbf8 !important;
+      color: #1b222c !important;
+      opacity: 1 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid #d8d2c7;
+      border-top: 4px solid #9a6b2f;
       padding: 28px 24px 24px;
       text-align: center;
-      box-shadow: 0 22px 52px rgba(15, 29, 44, 0.32);
+      box-shadow: 0 22px 52px rgba(15, 29, 44, 0.45);
+      z-index: 10000;
     }
 
     .modal-close {
@@ -423,12 +417,13 @@
       border: 0;
       font-size: 1.5rem;
       line-height: 1;
-      color: var(--muted);
+      color: #16293d !important;
+      opacity: 1 !important;
       cursor: pointer;
       padding: 4px 8px;
     }
 
-    .modal-close:hover { color: var(--navy); }
+    .modal-close:hover { color: #0f1d2c !important; }
 
     .modal-status {
       display: inline-flex;
@@ -436,34 +431,41 @@
       gap: 6px;
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--ok);
+      color: #256343 !important;
       margin-bottom: 8px;
     }
 
     .modal-box h3 {
       margin: 0 0 8px;
       font-size: 1.32rem;
-      color: var(--navy);
+      color: #16293d !important;
       line-height: 1.35;
     }
 
     .modal-box p {
       margin: 0 0 20px;
       font-size: 0.95rem;
-      color: var(--muted);
+      color: #56606d !important;
     }
 
     .modal-box .call-btn {
+      background-color: #16293d !important;
+      color: #fcfbf8 !important;
+      opacity: 1 !important;
       width: 100%;
       padding: 15px 18px;
       font-size: 1.08rem;
+    }
+
+    .modal-box .call-num {
+      color: #f3dfb8 !important;
     }
 
     .modal-note {
       display: block;
       margin-top: 10px;
       font-size: 0.8rem;
-      color: var(--muted);
+      color: #56606d !important;
     }
 
     /* التجاوب مع جميع الشاشات */
@@ -488,7 +490,7 @@
         right: 0;
         bottom: 0;
         z-index: 50;
-        background: var(--paper);
+        background-color: var(--paper);
         border-top: 1px solid var(--line);
         padding: 10px 14px;
       }
@@ -726,714 +728,6 @@
         if (el.getAttribute('href') && el.getAttribute('href').indexOf('tel:') === 0) {
           e.preventDefault();
           trackCallClick(el);
-        }
-      });
-    });
-
-    // 2. النافذة المنبثقة: ظهور سريع بعد 0.5 ثانية (أو عند محاولة الخروج)
-    (function () {
-      var modal = document.getElementById('callModal');
-      var closeBtn = document.getElementById('closeModal');
-      var shown = false;
-
-      function openModal() {
-        if (shown) return;
-        shown = true;
-        modal.classList.add('is-open');
-      }
-
-      function closeModal() {
-        modal.classList.remove('is-open');
-      }
-
-      setTimeout(openModal, 500);
-
-      document.addEventListener('mouseleave', function (e) {
-        if (e.clientY <= 0) openModal();
-      });
-
-      closeBtn.addEventListener('click', closeModal);
-      modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeModal();
-      });
-    })();
-  </script>
-</body>
-</html>
-      --line: #d8d2c7;
-      --surface: #f4f1ea;
-      --surface-alt: #ebe6dc;
-      --paper: #fcfbf8;
-      --navy: #16293d;
-      --navy-deep: #0f1d2c;
-      --brass: #9a6b2f;
-      --brass-hover: #7f5623;
-      --ok: #256343;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.7;
-      padding-bottom: 82px;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
-
-    /* شريط علوي كلاسيكي */
-    header {
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 74px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-    }
-
-    .brand-name {
-      font-weight: 800;
-      font-size: 1.3rem;
-      color: var(--navy);
-      letter-spacing: 0.01em;
-    }
-
-    .brand-tag {
-      font-size: 0.85rem;
-      color: var(--brass);
-      font-weight: 700;
-      border-right: 1px solid var(--line);
-      padding-right: 12px;
-    }
-
-    .call-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--navy);
-      color: #fcfbf8;
-      font-weight: 800;
-      border-radius: 3px;
-      border: 1px solid var(--navy-deep);
-      box-shadow: inset 0 -2px 0 var(--brass);
-      transition: background 0.15s ease, transform 0.12s ease;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .call-btn:hover { background: var(--navy-deep); }
-    .call-btn:active { transform: translateY(1px); }
-
-    .call-btn--sm {
-      padding: 10px 18px;
-      font-size: 0.95rem;
-      white-space: nowrap;
-    }
-
-    .call-btn--lg {
-      padding: 16px 28px;
-      font-size: 1.1rem;
-      min-width: 300px;
-    }
-
-    .call-num {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-variant-numeric: tabular-nums;
-      color: #f3dfb8;
-    }
-
-    /* القسم الافتتاحي */
-    .hero {
-      padding: 46px 0 40px;
-      border-bottom: 1px solid var(--line);
-      background: linear-gradient(180deg, var(--surface) 0%, var(--paper) 100%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .live-note {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--ok);
-      margin-bottom: 12px;
-      padding: 4px 10px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(1.68rem, 3.3vw, 2.42rem);
-      line-height: 1.28;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .hero-lead {
-      margin: 0 0 24px;
-      font-size: 1.04rem;
-      color: var(--muted);
-      max-width: 60ch;
-    }
-
-    .cta-block {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .cta-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .desk-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--brass);
-      padding: 22px;
-    }
-
-    .desk-card h2 {
-      margin: 0 0 14px;
-      font-size: 1rem;
-      color: var(--navy);
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .desk-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.94rem;
-    }
-
-    .desk-list li {
-      padding: 9px 0;
-      border-bottom: 1px solid var(--surface-alt);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .desk-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-    .desk-list span { color: var(--muted); }
-    .desk-list strong { color: var(--navy); font-weight: 700; }
-
-    /* أقسام المحتوى */
-    section { padding: 40px 0; border-bottom: 1px solid var(--line); }
-
-    .sec-head {
-      margin-bottom: 20px;
-      max-width: 64ch;
-    }
-
-    .sec-head h2 {
-      margin: 0 0 6px;
-      font-size: 1.38rem;
-      color: var(--navy);
-    }
-
-    .sec-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border-top: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-    }
-
-    .fact {
-      padding: 22px;
-      border-left: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--surface);
-    }
-
-    .fact h3 {
-      margin: 0 0 6px;
-      font-size: 1.04rem;
-      color: var(--navy);
-    }
-
-    .fact p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    /* شبكة الماركات التفاعلية */
-    .appliances-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .appliance-tag {
-      background: var(--surface);
-      color: var(--navy);
-      padding: 6px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border: 1px solid var(--line);
-    }
-
-    .brands-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 12px;
-      margin: 18px 0 24px;
-    }
-
-    .brand-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px 12px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--navy);
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .brand-tile:hover {
-      background: var(--surface);
-      border-color: var(--brass);
-      border-top-color: var(--brass);
-    }
-
-    .brand-tile strong {
-      font-size: 1.05rem;
-      color: var(--navy);
-      line-height: 1.3;
-    }
-
-    .brand-tile .en {
-      font-size: 0.78rem;
-      color: var(--muted);
-      direction: ltr;
-      margin-top: 2px;
-      letter-spacing: 0.05em;
-      font-weight: 600;
-    }
-
-    .brand-tile .tap-hint {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--brass);
-      font-weight: 700;
-    }
-
-    .mid-cta { margin-top: 22px; }
-
-    /* الحسم النهائي */
-    .closing {
-      background: var(--surface);
-      padding: 32px 26px;
-      border: 1px solid var(--line);
-      border-right: 4px solid var(--navy);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .closing h2 { margin: 0 0 6px; font-size: 1.32rem; color: var(--navy); }
-    .closing p { margin: 0; color: var(--muted); max-width: 52ch; }
-
-    /* فوتر شفافية لسياسات جوجل */
-    footer {
-      padding: 28px 0 38px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      background: var(--surface-alt);
-      border-top: 1px solid var(--line);
-    }
-
-    .disclaimer {
-      margin: 0 0 10px;
-      line-height: 1.75;
-    }
-
-    .foot-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      color: var(--navy);
-      font-weight: 600;
-    }
-
-    /* شريط اتصال ثابت للموبايل */
-    .sticky-call { display: none; }
-
-    /* النافذة المنبثقة للاتصال الفوري */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 29, 44, 0.74);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.is-open { display: flex; }
-
-    .modal-box {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--brass);
-      padding: 28px 24px 24px;
-      text-align: center;
-      box-shadow: 0 22px 52px rgba(15, 29, 44, 0.32);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      background: transparent;
-      border: 0;
-      font-size: 1.5rem;
-      line-height: 1;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 4px 8px;
-    }
-
-    .modal-close:hover { color: var(--navy); }
-
-    .modal-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ok);
-      margin-bottom: 8px;
-    }
-
-    .modal-box h3 {
-      margin: 0 0 8px;
-      font-size: 1.32rem;
-      color: var(--navy);
-      line-height: 1.35;
-    }
-
-    .modal-box p {
-      margin: 0 0 20px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .modal-box .call-btn {
-      width: 100%;
-      padding: 15px 18px;
-      font-size: 1.08rem;
-    }
-
-    .modal-note {
-      display: block;
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* التجاوب مع جميع الشاشات */
-    @media (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
-      .facts { grid-template-columns: 1fr; }
-      .brand-tag { display: none; }
-    }
-
-    @media (max-width: 640px) {
-      .hero { padding: 28px 0 30px; }
-      section { padding: 28px 0; }
-      header .call-btn--sm { display: none; }
-      .call-btn--lg { width: 100%; min-width: 0; font-size: 1.04rem; }
-      .brands-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .brand-tile { padding: 14px 8px; }
-      .closing { padding: 22px 18px; }
-      .sticky-call {
-        display: block;
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 50;
-        background: var(--paper);
-        border-top: 1px solid var(--line);
-        padding: 10px 14px;
-      }
-      .sticky-call .call-btn { width: 100%; padding: 13px 16px; font-size: 1.02rem; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="wrap topbar">
-      <div class="brand">
-        <span class="brand-name">syana masr</span>
-        <span class="brand-tag">صيانة منزلية مستقلة</span>
-      </div>
-      <a class="call-btn call-btn--sm" href="tel:01131148984" data-track-call="header">
-        <span>اتصال مباشر</span>
-        <span class="call-num">01131148984</span>
-      </a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="live-note">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>الفنيون متاحون الآن للرد وتحديد الموعد فوراً</span>
-          </div>
-          <h1>جهازك معطل؟ لا تنتظر أكثر.. صيانة منزلية فورية في نفس اليوم!</h1>
-          <p class="hero-lead">
-            نوفر لك فنيين متخصصين لإصلاح الثلاجات، الغسالات، الديب فريزر وغسالات الأطباق في منزلك دون الحاجة لنقل الجهاز. تشخيص دقيق، قطع غيار أصلية، وضمان مكتوب على الصيانة.
-          </p>
-          <div class="cta-block">
-            <a class="call-btn call-btn--lg" href="tel:01131148984" data-track-call="hero">
-              <span>اضغط للاتصال الفوري:</span>
-              <span class="call-num">01131148984</span>
-            </a>
-            <span class="cta-sub">استشارة هاتفية مجانية لتشخيص العطل مبدئياً وتحديد أقرب موعد</span>
-          </div>
-        </div>
-
-        <aside class="desk-card" aria-label="ملخص الخدمة">
-          <h2>مكتب الحجز الهاتفي</h2>
-          <ul class="desk-list">
-            <li><span>نطاق الخدمة</span><strong>القاهرة والجيزة</strong></li>
-            <li><span>مكان الإصلاح</span><strong>داخل المنزل</strong></li>
-            <li><span>التكلفة</span><strong>تُوضح قبل البدء</strong></li>
-            <li><span>الضمان</span><strong>مكتوب على الصيانة</strong></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>لماذا يعتمد العملاء على الاتصال المباشر؟</h2>
-          <p>بدون نماذج انتظار أو تحويلات — تتحدث مباشرة مع من يحدد موعد الفني.</p>
-        </div>
-
-        <div class="facts">
-          <article class="fact">
-            <h3>فنيون متخصصون في منزلك</h3>
-            <p>نصلك مجهزين بالأدوات وقطع الغيار اللازمة لإنهاء العطل من أول زيارة.</p>
-          </article>
-          <article class="fact">
-            <h3>استجابة سريعة في نفس اليوم</h3>
-            <p>نقدر أن تعطل الثلاجة أو الغسالة لا يحتمل التأجيل، لذا نلتزم بأسرع وصول.</p>
-          </article>
-          <article class="fact">
-            <h3>ضمان حقيقي وقطع غيار أصلية</h3>
-            <p>نستخدم قطع غيار عالية الجودة مع ضمان مكتوب يمنحك راحة البال.</p>
-          </article>
-          <article class="fact">
-            <h3>أسعار واضحة قبل الإصلاح</h3>
-            <p>يتم إبلاغك بالتكلفة كاملة بعد الفحص وقبل البدء في أي خطوة.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>الماركات والأجهزة التي نقوم بصيانتها</h2>
-          <p>اضغط على ماركة جهازك للاتصال الفوري بالفني المتخصص وحجز موعد الصيانة اليوم.</p>
-        </div>
-
-        <div class="appliances-bar" aria-label="الأجهزة التي نصونها">
-          <span class="appliance-tag">ثلاجات</span>
-          <span class="appliance-tag">غسالات</span>
-          <span class="appliance-tag">غسالات أطباق</span>
-          <span class="appliance-tag">ديب فريزر</span>
-        </div>
-
-        <div class="brands-grid">
-          <a class="brand-tile" href="tel:01131148984" data-track-call="brand_universal">
-            <strong>يونيفرسال</strong>
-            <span class="en">UNIVERSAL</span>
-            <span class="tap-hint">اتصل للصيانة ←</span>
-          </a>
-
-          <a class="brand-tile" href="tel:01131148984" data-track-call="brand_whitepoint">
-            <strong>وايت بوينت</strong>
-            <span class="en">WHITE POINT</span>
-            <span class="tap-hint">اتصل للصيانة ←</span>
-          </a>
-
-          <a class="brand-tile" href="tel:01131148984" data-track-call="brand_lg">
-            <strong>إل جي</strong>
-            <span class="en">LG</span>
-            <span class="tap-hint">اتصل للصيانة ←</span>
-          </a>
-
-          <a class="brand-tile" href="tel:01131148984" data-track-call="brand_kiriazi">
-            <strong>كريازي</strong>
-            <span class="en">KIRIAZI</span>
-            <span class="tap-hint">اتصل للصيانة ←</span>
-          </a>
-
-          <a class="brand-tile" href="tel:01131148984" data-track-call="brand_ariston">
-            <strong>أريستون</strong>
-            <span class="en">ARISTON</span>
-            <span class="tap-hint">اتصل للصيانة ←</span>
-          </a>
-
-          <a class="brand-tile" href="tel:01131148984" data-track-call="brand_zanussi">
-            <strong>زانوسي</strong>
-            <span class="en">ZANUSSI</span>
-            <span class="tap-hint">اتصل للصيانة ←</span>
-          </a>
-
-          <a class="brand-tile" href="tel:01131148984" data-track-call="brand_samsung">
-            <strong>سامسونج</strong>
-            <span class="en">SAMSUNG</span>
-            <span class="tap-hint">اتصل للصيانة ←</span>
-          </a>
-        </div>
-
-        <div class="mid-cta">
-          <a class="call-btn call-btn--lg" href="tel:01131148984" data-track-call="coverage">
-            <span>تأكد من توفر فني لمنطقتك الآن:</span>
-            <span class="call-num">01131148984</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section style="border-bottom: 0;">
-      <div class="wrap">
-        <div class="closing">
-          <div>
-            <h2>لا تدع العطل يتفاقم! اتصل بنا الآن واحصل على موعدك اليوم</h2>
-            <p>فريق خدمة العملاء جاهز للرد على استفسارك، تشخيص المشكلة مبدئياً، وإرسال أقرب فني لك في أسرع وقت.</p>
-          </div>
-          <a class="call-btn call-btn--lg" href="tel:01131148984" data-track-call="closing">
-            <span>احجز فني الصيانة الآن:</span>
-            <span class="call-num">01131148984</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p class="disclaimer">
-        syana masr هو مركز صيانة مستقل متخصص في إصلاح الأجهزة المنزلية خارج الضمان، ولسنا الوكيل الرسمي أو التوكيل المعتمد لأي من الماركات المذكورة.
-      </p>
-      <div class="foot-meta">
-        <span>نطاق العمل: القاهرة والجيزة</span>
-        <span>الهاتف: <span class="call-num">01131148984</span></span>
-        <span>سياسة الخصوصية: لا نجمع بيانات شخصية عبر نماذج في هذه الصفحة؛ يتم التواصل هاتفياً فقط.</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- شريط الاتصال الثابت للموبايل -->
-  <div class="sticky-call">
-    <a class="call-btn" href="tel:01131148984" data-track-call="sticky_mobile">
-      <span>اتصل الآن للصيانة الفورية</span>
-      <span class="call-num">01131148984</span>
-    </a>
-  </div>
-
-  <!-- النافذة المنبثقة للاتصال الفوري -->
-  <div class="modal-backdrop" id="callModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <button type="button" class="modal-close" id="closeModal" aria-label="إغلاق">×</button>
-      <div class="modal-status">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>خدمة العملاء متاحة الآن</span>
-      </div>
-      <h3 id="modalTitle">هل لديك جهاز معطل؟ احجز فني الصيانة اليوم</h3>
-      <p>اتصل الآن لتشخيص العطل مبدئياً وتحديد أقرب موعد لزيارة الفني داخل منزلك.</p>
-      <a class="call-btn" href="tel:01131148984" data-track-call="popup_modal">
-        <span>اضغط للاتصال الفوري:</span>
-        <span class="call-num">01131148984</span>
-      </a>
-      <span class="modal-note">صيانة فورية للثلاجات والغسالات والديب فريزر وغسالات الأطباق</span>
-    </div>
-  </div>
-
-  <script>
-    // 1. تتبع تحويلات Google Ads لكل زر اتصال (استبدل AW-XXXXXXXXXX/YYYYYY بمعرّف التحويل الفعلي)
-    document.querySelectorAll('[data-track-call]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        var placement = el.getAttribute('data-track-call');
-        if (typeof gtag === 'function') {
-          gtag('event', 'conversion', {
-            'send_to': 'AW-XXXXXXXXXX/YYYYYY',
-            'event_label': placement
-          });
         }
       });
     });
